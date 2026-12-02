@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "allowJs": true,
+    "baseUrl": ".",
+    "paths": { "microfactory": ["viewer/cell.d.ts"] }
+  },
+  "include": ["applications/*/steps/*.ts", "viewer/*.d.ts", "viewer/*.js"]
+}

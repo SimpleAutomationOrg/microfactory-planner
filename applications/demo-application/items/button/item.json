@@ -1,0 +1,8 @@
+{
+ "id": "button",
+ "name": "button",
+ "kind": "part",
+ "mesh": "button.glb",
+ "collision_mesh": "button.collision.stl",
+ "mesh_source": "print/button.step (scripts/step-to-mesh.mjs); modelled in print/button.model.py"
+}

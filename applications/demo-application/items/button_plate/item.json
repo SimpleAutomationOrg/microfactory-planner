@@ -1,0 +1,9 @@
+{
+ "id": "button_plate",
+ "name": "green button plate",
+ "kind": "fixture",
+ "mesh": "button_plate.glb",
+ "collision_mesh": "button_plate.collision.stl",
+ "mesh_source": "the fixture's CAD --color 0.30,0.69,0.31 (scripts/step-to-mesh.mjs)",
+ "collision": "mesh"
+}

@@ -1,0 +1,339 @@
+{
+ "name": "cell_fr3",
+ "about": "The design of the cell — the robot an application runs on: the arm (arm/: its link meshes), where it is mounted, the table it works on, the guard around it, what is bolted to its flange, its cameras and its IO. Nothing here depends on the work being done — that is an application (applications/<name>/application.json), which is set up on a robot and can be moved to another one.",
+ "units": "metres, radians",
+ "conventions": {
+  "rpy": "fixed-axis roll, pitch, yaw: R = Rz(yaw) . Ry(pitch) . Rx(roll) (as URDF); a pose maps the item's frame into its parent",
+  "mesh_frame": "each mesh is in the frame its pose places (flange frame for the flange stack and tools, the fixture's or part's own frame otherwise): metres, z up. GLB vertex data is stored in that frame as is (NOT turned to glTF's y-up).",
+  "collision_stl": "metres, same frame as the GLB; every connected component is one convex piece",
+  "table": "breadboard frame: origin at the lattice corner the cell calls (0, 0), x and y along the hole lattice, z up from the plate top",
+  "flange": "the cell's DH flange: origin on the robot flange face, +z out of the flange. On the public fairino3_v6 URDF it is wrist3_link moved 0.1 m along its +z, same orientation; the DH base frame is base_link."
+ },
+ "arm": {
+  "model": "fr3",
+  "simulate_joint_limits": false,
+  "simulate_joint_limits_note": "the simulation does not hold the joints to their ranges: it shows what the cell does and how; the real robot's program is made and tuned elsewhere, and that is where joint ranges are dealt with",
+  "mount_table": {
+   "xyz_m": [
+    0.75,
+    0.525,
+    0.0115
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    -0.3965
+   ]
+  },
+  "flange_in_urdf_wrist3_link": {
+   "xyz_m": [
+    0.0,
+    0.0,
+    0.1
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "start_deg": [
+   -95.8,
+   -109.03,
+   -35.38,
+   -125.69,
+   89.91,
+   61.48
+  ],
+  "start_note": "where the arm stands when a cell is opened or reset: over the middle of the breadboard, tool down, clear of the tool rack and of everything set up on the table"
+ },
+ "table": {
+  "size_m": [
+   0.9,
+   0.6
+  ],
+  "min_table_m": [
+   0.3,
+   0.0
+  ],
+  "max_table_m": [
+   1.2,
+   0.6
+  ],
+  "hole_pitch_m": 0.025,
+  "first_hole_m": 0.0125,
+  "note": "breadboard plate on x 0.3..1.2 of the table frame; no mesh"
+ },
+ "guard": {
+  "envelope_mm": {
+   "x_min_mm": 300,
+   "x_max_mm": 1200,
+   "y_min_mm": 0,
+   "y_max_mm": 600,
+   "z_min_mm": 0,
+   "z_max_mm": 650
+  },
+  "wall_extensions_mm": {}
+ },
+ "flange_stack": [
+  {
+   "id": "ft_sensor",
+   "name": "6-axis force/torque sensor with its flange plate and camera bracket",
+   "mesh": "meshes/ft_sensor.glb",
+   "collision_mesh": "meshes/ft_sensor.collision.stl",
+   "pose_flange": {
+    "xyz_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rpy": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "adapter",
+   "name": "adapter plate between the force/torque sensor and the changer",
+   "mesh": "meshes/adapter.glb",
+   "collision_mesh": "meshes/adapter.collision.stl",
+   "pose_flange": {
+    "xyz_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rpy": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "changer_master",
+   "name": "tool changer, robot side",
+   "mesh": "meshes/changer_master.glb",
+   "collision_mesh": "meshes/changer_master.collision.stl",
+   "pose_flange": {
+    "xyz_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rpy": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "oak_camera",
+   "name": "wrist camera",
+   "mesh": "meshes/oak_camera.glb",
+   "collision_mesh": "meshes/oak_camera.collision.stl",
+   "pose_flange": {
+    "xyz_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rpy": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "m12_5pin_plug",
+   "name": "M12 plug of the force/torque sensor cable on the wrist",
+   "mesh": "meshes/m12_5pin_plug.glb",
+   "collision_mesh": "meshes/m12_5pin_plug.collision.stl",
+   "pose_flange": {
+    "xyz_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rpy": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  }
+ ],
+ "changer": {
+  "unlock_output": "changer-unlock",
+  "locked_input": null,
+  "bare_tool_id": "changer_bare_p0"
+ },
+ "tools": [
+  {
+   "id": "changer_bare_p0",
+   "name": "bare changer: no tool on the flange stack",
+   "kind": "bare",
+   "mesh": null,
+   "pose_flange": {
+    "xyz_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rpy": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "tip_flange_m": [
+    0.0,
+    0.0,
+    0.06543
+   ],
+   "tip_name": "piston_tip",
+   "catalog_index": 0
+  }
+ ],
+ "cameras": [
+  {
+   "name": "oak-left",
+   "parent": "flange",
+   "pose": {
+    "xyz_m": [
+     0.071,
+     0.0,
+     0.036
+    ],
+    "rpy": [
+     0.0,
+     0.0,
+     1.570796
+    ]
+   },
+   "size": [
+    4056,
+    3040
+   ],
+   "K": [
+    3122.8,
+    3122.8,
+    2028.0,
+    1520.0
+   ],
+   "frame": "OpenCV camera: +z along the view, +x right, +y down",
+   "stream": "colour still",
+   "K_note": "nominal, from the data sheet field of view: fx, fy, cx, cy in pixels; no lens distortion"
+  },
+  {
+   "name": "oak-left/mono-left",
+   "parent": "flange",
+   "pose": {
+    "xyz_m": [
+     0.071,
+     -0.0375,
+     0.0355
+    ],
+    "rpy": [
+     0.0,
+     0.0,
+     1.570796
+    ]
+   },
+   "size": [
+    1280,
+    800
+   ],
+   "K": [
+    762.7,
+    762.7,
+    640.0,
+    400.0
+   ],
+   "frame": "OpenCV camera: +z along the view, +x right, +y down",
+   "stream": "mono left (global shutter)",
+   "K_note": "nominal, from the data sheet field of view: fx, fy, cx, cy in pixels; no lens distortion"
+  },
+  {
+   "name": "oak-left/mono-right",
+   "parent": "flange",
+   "pose": {
+    "xyz_m": [
+     0.071,
+     0.0375,
+     0.0355
+    ],
+    "rpy": [
+     0.0,
+     0.0,
+     1.570796
+    ]
+   },
+   "size": [
+    1280,
+    800
+   ],
+   "K": [
+    762.7,
+    762.7,
+    640.0,
+    400.0
+   ],
+   "frame": "OpenCV camera: +z along the view, +x right, +y down",
+   "stream": "mono right (global shutter)",
+   "K_note": "nominal, from the data sheet field of view: fx, fy, cx, cy in pixels; no lens distortion"
+  }
+ ],
+ "io": [
+  {
+   "name": "vacuum-held",
+   "kind": "input",
+   "function": "vacuum_held",
+   "active_high": true
+  },
+  {
+   "name": "changer-unlock",
+   "kind": "output",
+   "function": "changer_unlock",
+   "active_high": true,
+   "on_stop": "safe",
+   "safe_state": false
+  },
+  {
+   "name": "screwdriver-vacuum",
+   "kind": "output",
+   "function": "vacuum_aux",
+   "active_high": true,
+   "on_stop": "hold",
+   "safe_state": false
+  },
+  {
+   "name": "gripper",
+   "kind": "output",
+   "function": "gripper",
+   "active_high": true,
+   "on_stop": "hold",
+   "safe_state": false
+  },
+  {
+   "name": "dispense",
+   "kind": "output",
+   "function": "dispense",
+   "active_high": true,
+   "on_stop": "safe",
+   "safe_state": false
+  },
+  {
+   "name": "vacuum",
+   "kind": "output",
+   "function": "vacuum",
+   "active_high": true,
+   "on_stop": "hold",
+   "safe_state": false
+  }
+ ]
+}

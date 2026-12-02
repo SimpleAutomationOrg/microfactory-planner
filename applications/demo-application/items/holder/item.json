@@ -1,0 +1,17 @@
+{
+ "id": "holder",
+ "name": "assembly holder: the pocket the device is built up in",
+ "kind": "fixture",
+ "mesh": "holder.glb",
+ "collision_mesh": "holder.collision.stl",
+ "mesh_source": "print/holder.step (scripts/step-to-mesh.mjs); modelled in print/holder.model.py",
+ "collision": "mesh",
+ "pocket": {
+  "centre_on_floor_fixture_m": [
+   0.0,
+   0.0,
+   0.006
+  ],
+  "rim_z_fixture_m": 0.016
+ }
+}

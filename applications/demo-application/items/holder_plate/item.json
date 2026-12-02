@@ -1,0 +1,10 @@
+{
+ "id": "holder_plate",
+ "name": "assembly holder base plate with legs",
+ "kind": "fixture",
+ "mesh": "holder_plate.glb",
+ "collision_mesh": "holder_plate.collision.stl",
+ "mesh_source": "the fixture's CAD, body of the base plate (scripts/step-to-mesh.mjs)",
+ "collision": "mesh",
+ "collision_detail": "coarse"
+}

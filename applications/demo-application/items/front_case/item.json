@@ -1,0 +1,10 @@
+{
+ "id": "front_case",
+ "name": "front case",
+ "kind": "part",
+ "mesh": "front_case.glb",
+ "collision_mesh": "front_case.collision.stl",
+ "mesh_source": "print/front_case.step (scripts/step-to-mesh.mjs); modelled in print/front_case.model.py",
+ "mass_kg": 0.01721,
+ "mass_source": "CAD volume x 2700 kg/m3 (aluminium)"
+}

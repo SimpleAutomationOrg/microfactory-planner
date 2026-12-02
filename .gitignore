@@ -1,0 +1,38 @@
+.DS_Store
+node_modules/
+runs/
+out/
+dist/
+__pycache__/
+.vscode/
+
+# an application is somebody's work: everything in applications/ stays on
+# this computer, except the demo the project ships with. (The page beside a
+# chat still shows them all — scripts/build-artifact.mjs --live reads the
+# folder, not git.) To ship another one, add a line like the second.
+applications/*
+!applications/demo-application/
+
+# what the user gives for a job (photos, CAD, datasheets): kept local
+applications/*/materials/
+
+# applications replaced by an import are kept here, not deleted
+.backups/
+
+# conversations an older version kept with the application
+applications/*/chats/
+.chat-sessions.json
+.chat-models.json
+
+# this folder's own published page (the page beside a chat; publish-app skill)
+artifact.local.json
+
+# scratch output of the artifact build test
+dist-test-*
+
+# the running server's port, and pictures of runs the agent asked for
+.server.json
+.runs/
+
+# the CAD tools (build123d), installed the first time a part is modelled (scripts/model-step.mjs)
+.cad/
