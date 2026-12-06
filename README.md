@@ -1,4 +1,21 @@
-# microfactory
+#Overview:
+This simulation is more of a production planner.
+
+The planner simulates motions and checks that the task is feasible, helps generate and place the fixtures, see the nuances of the task in advance and estimate it. But it doesn't simulate camera perception or complex contacts.
+
+Our architecture works like this:
+In the real robot it recreates the environment in its context precisely, down to hundredths of a millimeter where needed. For this it uses cameras, probing and other sensors available to it. Then it plans motions to interact with the environment.
+
+In the planner, the environment is already loaded into the context. That's why we don't simulate perception. We also don't simulate complex contacts, which can differ between simulation and the real robot. Instead of simulating contacts, it suggests a general algorithm that can solve the specific task. For example: "given a CAD file, use the SGBM algorithm to reconstruct the 3D object in space using stereo cameras".
+
+The planner is needed to generate fixtures and grippers, place everything on the table, plan the motions, see potential problems/nuances and calculate the time the robot will take to do the task.
+
+This is the 50% of the work that can be done in advance. The remaining 50% is filling in the gaps on the real robot with real perception. That part is done by our closed system, connected to the real robot.
+
+The interface in the planner and in the real system is the same. It's a chat where you can write text and upload any files, photos, CAD, even video, all of it will be useful for understanding the environment. Claude is good at analyzing different formats.
+
+
+# microfactory planner
 
 A simulated robot work cell beside your chat with Claude: a 6-axis arm
 inside a guarded enclosure, collision-checked motion planning with real
