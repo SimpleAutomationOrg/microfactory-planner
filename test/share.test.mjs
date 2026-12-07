@@ -544,7 +544,7 @@ test('the page starts outside Claude without throwing: the engine behind fetch, 
     assert.match(link.href, /^blob:/);
     assert.match(where, /^x-20261127-101500\.microfactory — /);
     // the words of the page that spoke of a folder and a server
-    assert.equal(known.get('#hint').textContent, 'Fairino FR3 · drag to orbit · WASD to fly · to build your own cell with Claude, tell Claude Code: run https://github.com/SimpleAutomationOrg/nano-cell');
+    assert.equal(known.get('#hint').textContent, 'Fairino FR3 · drag to orbit · WASD to fly · to build your own cell with Claude, tell Claude Code: run https://github.com/microfactorycom/automation-planner');
     assert.match(known.get('#appImport').title, /\.microfactory\.zip/);
     // node has no IndexedDB: changes are kept in memory, and the page says so
     const note = body.children.find(c => c.id === 'pageNote');

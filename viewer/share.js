@@ -384,7 +384,7 @@ export async function startPage({ live = globalThis.window?.MICROFACTORY_BUILD?.
       words('#steps', el => { el.title = ''; });
     } else {
       // the link for anyone has no assistant: say where a cell is built with one
-      words('#hint', el => { el.textContent += ' · to build your own cell with Claude, tell Claude Code: run https://github.com/SimpleAutomationOrg/nano-cell'; });
+      words('#hint', el => { el.textContent += ' · to build your own cell with Claude, tell Claude Code: run https://github.com/microfactorycom/automation-planner'; });
     }
     if (!live && store.kind === 'memory') {
       // said once, in the page: nothing typed or changed here outlives the page
