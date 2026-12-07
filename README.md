@@ -33,7 +33,7 @@ In a chat with Claude that can make artifacts (the Claude desktop app's
 **Code** tab, Claude Code), paste one line:
 
 ```
-run https://github.com/SimpleAutomationOrg/nano-cell
+run https://github.com/microfactorycom/automation-planner
 ```
 
 Claude clones this repository into the chat's own sandbox, compiles the
